@@ -61,6 +61,16 @@ bash <(curl -Ls https://github.com/clarkxkent/my-bash-scripts/raw/refs/heads/mai
 bash <(wget -qO- https://github.com/clarkxkent/my-bash-scripts/raw/refs/heads/main/configure-qemu-ga.sh)
 ```
 
+### 6. Блокировка подсети сервера от сканеров Reality (ufw)
+**Через curl:**
+```bash
+bash <(curl -Ls https://github.com/clarkxkent/my-bash-scripts/raw/refs/heads/main/block-own-subnet.sh)
+```
+**Через wget:**
+```bash
+bash <(wget -qO- https://github.com/clarkxkent/my-bash-scripts/raw/refs/heads/main/block-own-subnet.sh)
+```
+
 ---
 
 ## 🛠️ Описание скриптов
@@ -112,6 +122,16 @@ bash <(wget -qO- https://github.com/clarkxkent/my-bash-scripts/raw/refs/heads/ma
   * Перезапускает qemu-guest-agent.
   * Проверяет состояние службы.
   * Выводит итоговую конфигурацию через qemu-ga --dump-conf
+
+### 5. Настройка QEMU-GA (`configure-qemu-ga.sh`)
+Скрипт для ограничения прав qemu-guest-agent
+* **Что он делает:**
+  * Определяет внешний IPv4-адрес хоста.
+  * Вычисляет сеть /24 (например, 203.0.113.45 → 203.0.113.0/24).
+  * Проверяет, существует ли уже правило deny from для этой подсети.
+  * Если правила нет — добавляет его с комментарием.
+  * Если правило уже существует — ничего не меняет.
+  * Выводит обнаруженный IP, подсеть и результат.
     
 ---
 
