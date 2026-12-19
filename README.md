@@ -123,7 +123,7 @@ bash <(wget -qO- https://github.com/clarkxkent/my-bash-scripts/raw/refs/heads/ma
   * Проверяет состояние службы.
   * Выводит итоговую конфигурацию через qemu-ga --dump-conf
 
-### 5. Настройка QEMU-GA (`configure-qemu-ga.sh`)
+### 6. Блокировка подсети сервера от сканеров Reality (`block-own-subnet.sh`)
 Скрипт для ограничения прав qemu-guest-agent
 * **Что он делает:**
   * Определяет внешний IPv4-адрес хоста.
