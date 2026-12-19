@@ -51,6 +51,16 @@ bash <(curl -Ls https://github.com/clarkxkent/my-bash-scripts/raw/refs/heads/mai
 bash <(wget -qO- https://github.com/clarkxkent/my-bash-scripts/raw/refs/heads/main/resolvectl.sh)
 ```
 
+### 5. Настройка QEMU-GA (qemu-guest-agent)
+**Через curl:**
+```bash
+bash <(curl -Ls https://github.com/clarkxkent/my-bash-scripts/raw/refs/heads/main/configure-qemu-ga.sh)
+```
+**Через wget:**
+```bash
+bash <(wget -qO- https://github.com/clarkxkent/my-bash-scripts/raw/refs/heads/main/configure-qemu-ga.sh)
+```
+
 ---
 
 ## 🛠️ Описание скриптов
@@ -93,6 +103,16 @@ bash <(wget -qO- https://github.com/clarkxkent/my-bash-scripts/raw/refs/heads/ma
   * Корректно связывает системный `/etc/resolv.conf` со службой `systemd-resolved`.
   * Делает автоматические бэкапы старых конфигураций и тестирует итоговое сетевое подключение.
 
+### 5. Настройка QEMU-GA (`configure-qemu-ga.sh`)
+Скрипт для ограничения прав qemu-guest-agent
+* **Что он делает:**
+  * Создаёт /etc/qemu/qemu-ga.conf, если файла нет.
+  * Записывает указанную конфигурацию, полностью заменяя предыдущую.
+  * Устанавливает права доступа 644.
+  * Перезапускает qemu-guest-agent.
+  * Проверяет состояние службы.
+  * Выводит итоговую конфигурацию через qemu-ga --dump-conf
+    
 ---
 
 ## 📋 Системные требования
